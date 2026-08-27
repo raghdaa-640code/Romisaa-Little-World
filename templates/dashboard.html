@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero reveal">
+  <div class="hero-copy"><span class="eyebrow">✨ مساحة صغيرة... ليكي إنتِ</span><h1>أهلًا يا روميساء <span class="heart-pop">❤️</span></h1>
+  <p class="hero-sub">ده مكانك الصغير... كل ذكرياتك وأيامك الحلوة وحاجاتك الخاصة في مكان واحد.</p>
+  <div class="quote-box"><div class="quote-label">رسالة صغيرة ليكي 💌</div><div id="quote" class="quote">{% if quote %}{{ quote.text }}{% else %}إنتِ جميلة بطريقتك الخاصة ❤️{% endif %}</div><button class="ghost quote-btn" onclick="nextQuote()">عبارة أخرى ✨</button></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="sun-glow"></div><div class="flower">🌷</div><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span><div class="butterfly">🦋</div></div>
+</section>
+<section class="mini-stats reveal"><div><span>📸</span><strong>{{ counts.photos }}</strong><small>صورة</small></div><div><span>🗂️</span><strong>{{ counts.albums }}</strong><small>ألبوم</small></div><div><span>📖</span><strong>{{ counts.diary }}</strong><small>يومية</small></div><div><span>📅</span><strong>{{ counts.events }}</strong><small>موعد قادم</small></div></section>
+<section class="cards reveal">
+<a class="feature-card c1" href="{% url 'memories' %}"><div class="card-icon">📸</div><div><span class="card-kicker">ذكرياتك</span><h2>ذكرياتي</h2><p>صورك وألبوماتك الجميلة</p></div><b>افتحيها →</b></a>
+<a class="feature-card c2" href="{% url 'private' %}"><div class="card-icon">🔒</div><div><span class="card-kicker">خصوصيتك</span><h2>أشيائي الخاصة</h2><p>حاجاتك اللي ليكي لوحدك</p></div><b>خاص جدًا →</b></a>
+<a class="feature-card c3" href="{% url 'diary' %}"><div class="card-icon">📖</div><div><span class="card-kicker">مساحتك</span><h2>يومياتي</h2><p>اكتبي كل اللي جواكي</p></div><b>{{ counts.diary }} يومية →</b></a>
+<a class="feature-card c4" href="{% url 'calendar' %}"><div class="card-icon">📅</div><div><span class="card-kicker">خططك</span><h2>جدولي</h2><p>مواعيدك ومهامك</p></div><b>{{ counts.events }} موعد →</b></a>
+</section>
+{% if old %}<section class="on-this reveal"><div class="memory-copy"><span class="eyebrow">🕰️ ذكرى رجعت تبتسم</span><h2>في مثل هذا اليوم ❤️</h2><p>ذكرى من {{ old.uploaded_at|date:"Y" }}... بعض اللحظات بتحب ترجع لنا.</p><a class="ghost" href="{% url 'photo_detail' old.id %}">شوفي الذكرى ✨</a></div><div class="memory-photo"><img src="{{ old.image.url }}" alt="ذكرى قديمة"><span>لحظة تستحق الاحتفاظ بها</span></div></section>{% endif %}
+<section class="latest-section reveal"><div class="section-head"><div><span class="eyebrow">📸 آخر الذكريات</span><h2>لحظات قريبة للقلب</h2><p>أحدث الصور اللي ضفتيها لمكانك الصغير.</p></div><a class="ghost" href="{% url 'memories' %}">عرض الكل →</a></div><div class="photo-grid">{% for p in latest %}<a class="photo-card" href="{% url 'photo_detail' p.id %}"><div class="photo-wrap"><img loading="lazy" src="{{ p.image.url }}" alt="{{ p.title|default:'ذكرى جميلة' }}"><span class="photo-shine"></span></div><span>{{ p.title|default:"ذكرى جميلة" }}</span></a>{% empty %}<div class="empty"><span>🌷</span><strong>لسه مفيش صور...</strong><p>أول ذكرى مستنياكي هنا، ارفعي صورة وخلي المكان يبدأ يحكي حكايتك.</p><a class="primary" href="{% url 'memories' %}">أضيفي أول ذكرى ✨</a></div>{% endfor %}</div></section>
+<div class="closing-note reveal"><span>♡</span><p>خدي وقتك، احتفظي باللحظات الحلوة، وافتكري إن المكان ده معمول مخصوص ليكي.</p><span>♡</span></div>
+{% endblock %}
+{% block scripts %}<script>async function nextQuote(){const b=document.querySelector('.quote-btn'),q=document.getElementById('quote');b.disabled=true;try{const r=await fetch("{% url 'next_quote' %}",{headers:{'X-Requested-With':'XMLHttpRequest'}}),d=await r.json();q.classList.add('fade');setTimeout(()=>{q.textContent=d.text;q.classList.remove('fade')},250)}finally{setTimeout(()=>b.disabled=false,500)}}</script>{% endblock %}

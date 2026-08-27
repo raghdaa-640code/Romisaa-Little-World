@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d66a9a">
+<title>{% block title %}Romisaa's Little World ❤️{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playpen+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">{% block head %}{% endblock %}
+</head>
+<body>
+<div class="page-noise"></div><div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+<div class="floating-petal petal-1">✦</div><div class="floating-petal petal-2">♡</div><div class="floating-petal petal-3">✧</div>
+<header class="topbar">
+  <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">🌷</span><span><b>Romisaa's Little World</b><small>مساحتك الصغيرة 💗</small></span></a>
+  <div class="top-actions"><button class="icon-btn" onclick="toggleTheme()" title="تغيير المظهر" aria-label="تغيير المظهر">🌙</button>{% if user.is_authenticated %}<a class="logout" href="{% url 'logout' %}">خروج</a>{% endif %}</div>
+</header>
+{% if user.is_authenticated %}<nav class="nav" aria-label="التنقل"><a href="{% url 'dashboard' %}">🏠 <span>الرئيسية</span></a><a href="{% url 'memories' %}">📸 <span>ذكرياتي</span></a><a href="{% url 'private' %}">🔒 <span>خاص</span></a><a href="{% url 'diary' %}">📖 <span>يومياتي</span></a><a href="{% url 'calendar' %}">📅 <span>جدولي</span></a></nav>{% endif %}
+<main class="page">
+{% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">صُنع بحب لروميساء <span>♡</span></footer>
+<script>
+function toggleTheme(){const h=document.documentElement,t=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=t;localStorage.setItem('romisaa-theme',t)}
+(()=>{const t=localStorage.getItem('romisaa-theme');if(t)document.documentElement.dataset.theme=t})();
+setTimeout(()=>document.querySelectorAll('.toast').forEach(x=>x.classList.add('hide')),4000);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-confirm]');if(a&&!confirm(a.dataset.confirm))e.preventDefault()});
+</script>{% block scripts %}{% endblock %}
+</body></html>

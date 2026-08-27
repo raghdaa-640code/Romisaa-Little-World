@@ -1,0 +1,5 @@
+{
+  "buildpack": "python",
+  "buildCommand": "python manage.py migrate && python manage.py seed_quotes && python manage.py bootstrap_admin && python manage.py collectstatic --noinput",
+  "startCommand": "gunicorn romisaa_world.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
+}
