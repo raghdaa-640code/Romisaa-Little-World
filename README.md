@@ -66,3 +66,4 @@ Open http://127.0.0.1:8000/
 - Light/Dark theme
 - Responsive Arabic RTL UI
 - SQLite for local development
+# Faable redeploy
